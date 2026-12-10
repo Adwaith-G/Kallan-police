@@ -1,18 +1,20 @@
-/* Kallan & Police website — same colours as the app (Theme.kt). No web fonts, no trackers. */
+/* Kallan & Police website — same "Police Noir" colours as the app (Theme.kt). No web fonts, no trackers. */
 :root {
-  --night-top: #2c1752;
-  --night-mid: #1a1036;
-  --night-bottom: #0e0920;
-  --card: #221840;
-  --card-hi: #332759;
-  --line: #4a3b82;
+  --night-top: #171b25;
+  --night-mid: #0e1117;
+  --night-bottom: #07080c;
+  --card: #141821;
+  --card-hi: #1f2531;
+  --line: #2d3545;
   --gold: #ffc145;
-  --saffron: #ff8a3d;
+  --siren: #e63946;
+  --siren-hi: #ff5a64;
+  --siren-lo: #b3172a;
   --teal: #2ec4a6;
-  --blue: #5aa9ff;
-  --red: #ef4f5a;
-  --text: #f8f4ff;
-  --muted: #b9b0d9;
+  --blue: #3a86ff;
+  --red: #ff5c6a;
+  --text: #f2f4f8;
+  --muted: #9ba4b4;
   --paper: #f5e9c8;
   --ink: #2b1a0e;
   --stamp: #c0392b;
@@ -28,8 +30,8 @@ body {
   color: var(--text);
   line-height: 1.6;
   background:
-    radial-gradient(1200px 700px at 10% -10%, rgba(255, 193, 69, .16), transparent 60%),
-    radial-gradient(900px 700px at 100% 100%, rgba(46, 196, 166, .10), transparent 60%),
+    radial-gradient(1200px 700px at 10% -10%, rgba(230, 57, 70, .16), transparent 60%),
+    radial-gradient(900px 700px at 100% 100%, rgba(58, 134, 255, .14), transparent 60%),
     linear-gradient(180deg, var(--night-top), var(--night-mid) 45%, var(--night-bottom));
   background-attachment: fixed;
   min-height: 100vh;
@@ -59,9 +61,9 @@ img { max-width: 100%; display: block; }
 /* ---------- header ---------- */
 .top {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(14, 9, 32, .78);
+  background: rgba(7, 8, 12, .8);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(74, 59, 130, .6);
+  border-bottom: 1px solid rgba(45, 53, 69, .8);
 }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; }
@@ -77,8 +79,9 @@ img { max-width: 100%; display: block; }
   border: 2px solid transparent; transition: transform .15s ease, box-shadow .15s ease;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn-gold { background: linear-gradient(90deg, var(--gold), var(--saffron)); color: #2b1700; box-shadow: 0 8px 24px rgba(255, 138, 61, .35); }
-.btn-gold:hover { color: #2b1700; }
+/* primary button: siren red, like the app's main buttons */
+.btn-gold { background: linear-gradient(120deg, var(--siren-hi), var(--siren) 55%, var(--siren-lo)); color: #fff; box-shadow: 0 8px 24px rgba(230, 57, 70, .35); }
+.btn-gold:hover { color: #fff; }
 .btn-ghost { border-color: var(--gold); color: var(--gold); background: transparent; }
 .btn-soon { border-color: var(--line); color: var(--muted); background: var(--card); cursor: default; }
 .btn-soon:hover { transform: none; color: var(--muted); }
@@ -106,7 +109,7 @@ img { max-width: 100%; display: block; }
 .hero-phone { justify-self: center; position: relative; }
 .phone {
   width: min(270px, 70vw); border-radius: 34px; padding: 10px;
-  background: linear-gradient(160deg, #3a2d66, #15102b);
+  background: linear-gradient(160deg, #2a313f, #0b0d12);
   box-shadow: 0 30px 60px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .06);
 }
 .phone img { border-radius: 26px; }
@@ -119,12 +122,12 @@ img { max-width: 100%; display: block; }
 .float-chit.b { right: -36px; bottom: 16%; transform: rotate(9deg); }
 
 /* ---------- sections ---------- */
-section { padding: 56px 0; }
+section { padding: 56px 0; scroll-margin-top: 64px; }   /* keep titles clear of the sticky header */
 .section-title { font-size: clamp(1.5rem, 3.4vw, 2rem); margin: 0 0 8px; }
 .section-sub { color: var(--muted); margin: 0 0 30px; }
 .panel {
-  background: linear-gradient(180deg, rgba(51, 39, 89, .92), rgba(34, 24, 64, .95));
-  border: 1px solid rgba(74, 59, 130, .8); border-radius: var(--radius); padding: 22px;
+  background: linear-gradient(180deg, rgba(31, 37, 49, .92), rgba(20, 24, 33, .95));
+  border: 1px solid rgba(45, 53, 69, .9); border-radius: var(--radius); padding: 22px;
 }
 
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
@@ -141,6 +144,8 @@ section { padding: 56px 0; }
 .feature h3 { margin: 8px 0 6px; font-size: 1.08rem; }
 .feature p { margin: 0; color: var(--muted); font-size: .95rem; }
 .feature.gold { border-color: var(--gold); }
+.feature.online { border-color: var(--siren); background: linear-gradient(180deg, rgba(42, 27, 34, .95), rgba(20, 24, 33, .95)); }
+.badge-new { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--siren); color: #fff; font-size: .7rem; font-weight: 900; vertical-align: middle; letter-spacing: .05em; }
 
 .shots { display: flex; gap: 18px; overflow-x: auto; padding: 6px 4px 18px; scroll-snap-type: x mandatory; }
 .shots figure { margin: 0; flex: 0 0 auto; width: 220px; scroll-snap-align: start; }
@@ -188,7 +193,7 @@ section { padding: 56px 0; }
 .legal .summary { background: rgba(255, 255, 255, .55); border-left: 4px solid var(--teal); padding: 12px 16px; border-radius: 8px; }
 
 /* ---------- footer ---------- */
-footer { border-top: 1px solid rgba(74, 59, 130, .6); padding: 28px 0 40px; color: var(--muted); font-size: .92rem; }
+footer { border-top: 1px solid rgba(45, 53, 69, .8); padding: 28px 0 40px; color: var(--muted); font-size: .92rem; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 footer a { color: var(--muted); }
