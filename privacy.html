@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy – Kallan &amp; Police</title>
 <meta name="description" content="Privacy policy of the Kallan & Police Android app and website.">
-<meta name="theme-color" content="#1a1036">
+<meta name="theme-color" content="#0e1117">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -27,22 +27,32 @@
        see playstore/privacy-policy-ads.html for the advertising section. -->
   <article class="doc">
     <h1>Privacy Policy<br><span class="ml">സ്വകാര്യതാ നയം</span></h1>
-    <p class="updated">Last updated: 8 December 2026</p>
+    <p class="updated">Last updated: 10 December 2026</p>
 
-    <p class="summary"><strong>In short:</strong> the app has no sign-in, no ads and no analytics. Your name, face and stats stay on your phone and are only shared with the phones in your own game over your local hotspot or Wi-Fi. Nothing is sent to the developer.</p>
+    <p class="summary"><strong>In short:</strong> the app has no ads and no analytics, and you never create an account. Hotspot, solo and Pass &amp; Play games stay on your local network. Only if you choose <em>Play online</em>, your player name, avatar and votes travel through Google Firebase to the phones in your room, and the room is deleted when the game ends.</p>
 
     <p>This policy explains how the Android app “Kallan &amp; Police” (package <code>in.kallanpolice.game</code>) and this website handle information. Both are made by Adwaith G (“the developer”, “we”).</p>
 
     <h2>1. Information the app handles</h2>
     <ul>
-      <li><strong>Player name and face.</strong> The name and avatar you choose are saved only on your phone. During a group game they are sent directly to the other phones in that game over your local hotspot or Wi-Fi, so everyone can see who is playing. They are never sent to the developer or to any server.</li>
+      <li><strong>Player name and face.</strong> The name and avatar you choose are saved only on your phone. In a hotspot game they are sent directly to the other phones in that game over your local hotspot or Wi-Fi, so everyone can see who is playing. In an online game they travel through Firebase as described in section 1a. They are never sent to the developer.</li>
       <li><strong>Game stats.</strong> Your games, wins and other stats are stored only on your phone.</li>
-      <li><strong>Local network.</strong> To find rooms, the app sends and listens for small messages on the local network (UDP and TCP on your hotspot/Wi-Fi). This traffic stays on that local network.</li>
-      <li><strong>No accounts, no location, no contacts.</strong> The app has no sign-in and does not access your location, contacts, camera, microphone, photos or files.</li>
+      <li><strong>Local network (hotspot games).</strong> To find rooms, the app sends and listens for small messages on the local network (UDP and TCP on your hotspot/Wi-Fi). This traffic stays on that local network.</li>
+      <li><strong>No accounts, no location, no contacts.</strong> You never sign up or log in, and the app does not access your location, contacts, camera, microphone, photos or files.</li>
+    </ul>
+
+    <h2>1a. Online play (only when you choose “Play online”)</h2>
+    <ul>
+      <li><strong>What is sent:</strong> your player name, avatar, votes, arrests and the game state, so the phones in your room can play together.</li>
+      <li><strong>Where:</strong> through <a href="https://firebase.google.com/support/privacy">Google Firebase</a> (Realtime Database and Authentication), operated by Google on behalf of the developer. Data is encrypted in transit.</li>
+      <li><strong>Anonymous ID:</strong> the app signs in to Firebase anonymously. Firebase gives your phone a random ID. No email, phone number or Google account is used. Firebase also processes your IP address to connect you.</li>
+      <li><strong>Quick match:</strong> you play with strangers. Other players see your player name. It must pass a filter: only letters (no numbers, links or symbols, so no phone numbers or handles), and no abusive words; otherwise you get a random nickname. Players can only talk with fixed quick-chat lines like “ഞാൻ അല്ല!”. There is no free-text chat, so no one can send you messages, links or personal details. Computer players fill empty seats.</li>
+      <li><strong>Host change:</strong> so a game can carry on if the host phone drops, the room keeps a short backup of the game (names, scores, roles) that only the host phone can read.</li>
+      <li><strong>How long:</strong> room data is deleted automatically when the game ends. The developer does not read, keep or share it.</li>
     </ul>
 
     <h2>2. No ads, no analytics, no tracking</h2>
-    <p>The current version of the app shows no ads, contains no analytics or tracking tools, and does not use the advertising ID. It does not send any information to the internet.</p>
+    <p>The current version of the app shows no ads, contains no analytics or tracking tools, and does not use the advertising ID. Apart from online play described above, it does not send any information to the internet.</p>
     <p>Google Play may collect information about app installs and crashes as described in Google's own privacy policy. The developer only sees anonymous, combined statistics and crash reports in the Play Console.</p>
 
     <h2>3. This website</h2>
@@ -59,11 +69,11 @@
     <ul>
       <li>All data the app stores is on your device. You can reset your stats in the app (Stats → Reset stats).</li>
       <li>Uninstalling the app or clearing its storage deletes everything it stored.</li>
-      <li>The developer holds no data about app users. To delete an email conversation with us, just ask.</li>
+      <li>The developer keeps no data about app users. Online room data is deleted when the room closes. Clearing the app's storage also resets your anonymous online ID. To delete an email conversation with us, just ask.</li>
     </ul>
 
     <h2>6. Security</h2>
-    <p>Game messages travel only inside your own local network. Play on a hotspot or Wi-Fi you trust, and use a private room code if others are on the same network.</p>
+    <p>Hotspot games travel only inside your own local network. Play on a hotspot or Wi-Fi you trust, and use a private room code if others are on the same network. Online games use encrypted connections, and each phone can only read its own game state. Share online room codes only with friends.</p>
 
     <h2>7. Changes to this policy</h2>
     <p>If a future version of the app adds ads or other services, this policy will be updated before that version is released, and the date at the top will change.</p>
