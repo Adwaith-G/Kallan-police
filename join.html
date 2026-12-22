@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join my room – Kallan &amp; Police</title>
+<meta name="description" content="You're invited to a Kallan &amp; Police game. Tap to join the room.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1117">
+<meta property="og:title" content="Join my Kallan &amp; Police room 🥷👮">
+<meta property="og:description" content="Tap to join the game. കള്ളനെ കണ്ടുപിടിക്കാൻ വാ!">
+<meta property="og:image" content="assets/feature-graphic.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Invite links: the app shares https://<this site>/join.html?c=123456.
+     On Android this page opens the app (kallanpolice://join/123456); without the app it offers Google Play.
+     No cookies, no scripts from other sites; the code never leaves this page. -->
+<main class="legal">
+  <article class="doc" style="text-align:center">
+    <img src="assets/icon-512.png" alt="" style="width:88px;height:88px;margin:0 auto;border-radius:20px">
+    <h1>You're invited! 🥷👮<br><span class="ml">കളിക്കാൻ വാ!</span></h1>
+    <p id="lead">Your friend is waiting in a Kallan &amp; Police room.</p>
+    <p id="code-wrap" hidden>Room code<br><b id="code" style="font-size:2.4rem;letter-spacing:.25em;color:#c0392b"></b></p>
+    <p><a id="open" class="btn btn-gold" href="#">▶ Open the game &amp; join</a></p>
+    <p id="steps" style="font-size:.95rem">Don't have the app? <a id="play" href="https://play.google.com/store/apps/details?id=in.kallanpolice.game">Get it on Google Play</a>, then open it → <b>PLAY ONLINE</b> → type the room code.</p>
+    <p style="font-size:.85rem"><a href="index.html">What is Kallan &amp; Police?</a></p>
+  </article>
+</main>
+<script>
+  (function () {
+    var c = (new URLSearchParams(location.search).get("c") || "").replace(/\D/g, "");
+    var ok = c.length === 6;
+    var play = "https://play.google.com/store/apps/details?id=in.kallanpolice.game";
+    var open = document.getElementById("open");
+    if (ok) {
+      document.getElementById("code").textContent = c;
+      document.getElementById("code-wrap").hidden = false;
+    }
+    var android = /Android/i.test(navigator.userAgent);
+    if (!android) {
+      // Phones only: show the code and how to join.
+      open.hidden = true;
+      document.getElementById("lead").textContent = "Open this link on your Android phone, or type the room code in the app.";
+      return;
+    }
+    // Chrome on Android: open the app, or go to Play if it isn't installed.
+    var target = "intent://join/" + (ok ? c : "") + "#Intent;scheme=kallanpolice;package=in.kallanpolice.game;S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+    open.href = target;
+    if (ok) setTimeout(function () { location.href = target; }, 300);
+  })();
+</script>
+</body>
+</html>
